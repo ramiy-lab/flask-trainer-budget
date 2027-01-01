@@ -1,0 +1,331 @@
+/* =========================
+   基本テーマ
+========================= */
+
+:root {
+  /* 濃緑階調（暗 → 明） */
+  --green-darkest: #0f1f17;   /* header */
+  --green-darker:  #162c22;   /* card */
+  --green-dark:    #1f3d2f;   /* 境界・UI */
+  --green-soft:    #2e5a46;   /* card-title */
+  --green-accent:  #4fa47a;   /* 強調 */
+
+  --text-main: #e8f2ec;
+  --text-sub:  #b7c9bf;
+  --border-soft: #243b31;
+}
+
+/* =========================
+   Base
+========================= */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+  background: linear-gradient(
+    to bottom,
+    #0b1812 0%,
+    var(--green-darkest) 100%
+  );
+  color: var(--text-main);
+}
+
+/* =========================
+   Layout
+========================= */
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.main {
+  padding-top: 24px;
+}
+
+/* =========================
+   Header / Nav
+========================= */
+
+.header {
+  background: linear-gradient(
+    to bottom,
+    #0b1812 0%,
+    var(--green-darkest) 100%
+  );
+  border-bottom: 1px solid var(--green-dark);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brand {
+  margin: 0;
+  font-family: "Cookie", cursive;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 14px;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #cfe3d8;
+  transition: background 0.2s ease;
+}
+
+.nav a:hover {
+  background: rgba(79, 164, 122, 0.15);
+}
+
+/* =========================
+   Card
+========================= */
+
+.card {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  background: linear-gradient(
+    to bottom,
+    var(--green-darker) 0%,
+    #14271e 100%
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #a8d6c0;
+  border-left: 4px solid var(--green-accent);
+  padding-left: 10px;
+}
+
+/* =========================
+   Button
+========================= */
+
+.btn,
+button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--green-accent);
+  background: linear-gradient(#5bbd8a, #3e9d6f);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   Form
+========================= */
+
+input,
+select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--green-dark);
+  background-color: #0f1f17;
+  color: var(--text-main);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green-accent);
+  box-shadow: 0 0 0 2px rgba(79, 164, 122, 0.3);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cfe3d8;
+}
+
+/* =========================
+   Food Grid
+========================= */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* カテゴリ未選択時は食材を非表示 */
+.food-grid[data-has-category="false"] .food-item {
+  display: none;
+}
+
+
+@media (min-width: 780px) {
+  .food-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.food-item {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px;
+  transition: background 0.15s ease;
+}
+
+.food-item:hover {
+  background: rgba(79, 164, 122, 0.12);
+}
+
+.unit-note {
+  font-size: 12px;
+  color: #9bb7ab;
+}
+
+.nutrients {
+  white-space: nowrap;
+}
+
+/* =========================
+   Result Summary Table
+========================= */
+
+.result-summary-table {
+  width: 65%;
+  max-width: 420px;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  margin-top: 8px;
+}
+
+/* 左列（項目名） */
+.result-summary-table th {
+  width: 55%;
+  text-align: left;
+  font-weight: 600;
+  color: #9bb7ab;
+  padding: 6px 8px 6px 20px; /* 左にしっかり余白 */
+  font-size: 0.9rem;
+}
+
+/* 右列（値） */
+.result-summary-table td {
+  width: 45%;
+  text-align: right;
+  padding: 6px 20px 6px 8px; /* 右にしっかり余白 */
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.result-summary-table tr {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.result-summary-table tr td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.result-summary-table tr th:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+/* =========================
+   Result Table（主役）
+========================= */
+
+.result-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ヘッダー */
+.result-table thead th {
+  padding: 14px 16px;              /* ←左右を body と完全一致 */
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #9bb7ab;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+/* 本文 */
+.result-table tbody td {
+  padding: 16px 16px;              /* ←左右を header と完全一致 */
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+}
+
+.result-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.result-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* =========================
+   Status Badge
+========================= */
+
+.status-cell {
+  font-weight: 700;
+  text-align: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+.status-low {
+  color: #f2c1b6;
+  background: rgba(184, 92, 74, 0.25);
+}
+
+.status-ok {
+  color: #cfe0ec;
+  background: rgba(95, 134, 166, 0.25);
+}
+
+.status-high {
+  color: #f1e0b5;
+  background: rgba(210, 169, 77, 0.28);
+}
