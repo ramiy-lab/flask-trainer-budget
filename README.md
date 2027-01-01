@@ -1,6 +1,9 @@
 # Flask Trainer Budget
 
 
+> 学習を始めて約4か月の頃（2025年12月〜2026年1月）に作ったものです。履歴を1つにまとめて公開し直しました。
+> 現在は Django で予約サイトを開発しています。
+
 ## 🌐 Live Demo
 https://flask-trainer-budget.onrender.com
 ※ 無料枠のため初回アクセス時は数秒待つ場合があります
@@ -62,7 +65,7 @@ https://flask-trainer-budget.onrender.com
 ## 🔐 Validation & Error Handling
 
 - services 層での入力検証（型・値域）
-- 不正な入力は早期に弾く設計
+- 想定外の値で 500 エラーになる箇所が残っています（当時の実装のままにしています）
 - ビジネスロジックとUI層の責務分離
 
 
@@ -74,7 +77,7 @@ https://flask-trainer-budget.onrender.com
 
 ## 🧪 Testing
 
-- Services layer test coverage: 94%
+- テスト36個（すべて成功）
 - pytest によるビジネスロジック中心のテスト
 
 
